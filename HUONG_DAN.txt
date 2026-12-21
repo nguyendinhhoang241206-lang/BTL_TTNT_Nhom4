@@ -1,0 +1,39 @@
+BỘ MÃ NGUỒN NỘP GIẢNG VIÊN — NHÓM 4
+Đề tài: Ứng dụng CNN trong phát hiện và dự đoán vết nứt trên bề mặt bê tông.
+
+1. THÀNH PHẦN CHÍNH
+- Notebook xử lý và huấn luyện/train_model.ipynb: điều khiển quy trình đánh giá hoặc huấn luyện lại.
+- Notebook xử lý và huấn luyện/training_pipeline.py: chuẩn bị dữ liệu, tạo LeNet, model.fit và đánh giá.
+- Notebook xử lý và huấn luyện/project_paths.py: tìm đúng các thư mục của gói.
+- Ánh xạ nhãn và tiền xử lý/preprocessing.py, label_mapping.json: quy tắc ảnh và nhãn.
+- Trọng số mô hình tốt nhất/retrained_best.weights.h5: trọng số đã huấn luyện.
+- app/main.py, app/api/rock.py, app/model/rock_lenet.py: API FastAPI.
+- streamlit_app/app.py: giao diện tải ảnh và gửi đến API.
+- Biểu đồ và kết quả đánh giá/: báo cáo số liệu và biểu đồ của lần huấn luyện.
+- requirements.txt: thư viện cần cài cho cả huấn luyện và ứng dụng.
+
+2. CHẠY ỨNG DỤNG (PowerShell tại thư mục vừa giải nén)
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Ở terminal thứ nhất: .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+Ở terminal thứ hai: .\.venv\Scripts\python.exe -m streamlit run streamlit_app/app.py
+Mở URL do Streamlit in ra. API tài liệu: http://127.0.0.1:8000/docs
+
+3. XEM QUY TRÌNH HUẤN LUYỆN
+Mở train_model.ipynb trong VS Code, chọn Python của .venv, chạy các ô từ trên xuống.
+Mặc định RUN_TRAINING=False: dùng trọng số có sẵn để đánh giá, không huấn luyện lại.
+Muốn huấn luyện lại: đặt RUN_TRAINING=True ở ô cấu hình của notebook trước khi Run All.
+Notebook cần bộ ảnh; lần đầu tự tải từ commit GitHub được ghi trong training_pipeline.py.
+Nếu đã có dữ liệu, đặt CRACK_DATA_DIR tới thư mục chứa train, val, test; mỗi tập có crack và no_crack.
+Bộ ảnh không nằm trong gói nộp để tránh gửi 40.000 ảnh trùng với nguồn.
+
+4. QUY TẮC MÔ HÌNH
+Đầu vào RGB 150x150, resize NEAREST, float32 chia 255.
+Nhãn 0=crack; 1=no_crack. Đầu ra sigmoid là P(no_crack), ngưỡng >0.5 cho no_crack.
+API trả prediction='crack' hoặc 'not crack'; giao diện hiển thị tiếng Việt.
+Chỉ một bản trọng số được lưu trong thư mục 'Trọng số mô hình tốt nhất'; API đọc cùng file này.
+
+5. KẾT QUẢ CÓ SẴN
+Đối chiếu evaluation_summary.json và dataset_audit.json trong thư mục biểu đồ.
+Kết quả test sau loại trùng: 3.764 ảnh, accuracy xấp xỉ 99,60%.
+Đây là kết quả trên tập ảnh cùng nguồn; chưa chứng minh hiệu quả trên công trình mới.

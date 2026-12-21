@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+       crack   0.995203  0.985500  0.990328      4000
+    no_crack   0.983907  0.994670  0.989259      3565
+
+    accuracy                       0.989822      7565
+   macro avg   0.989555  0.990085  0.989794      7565
+weighted avg   0.989880  0.989822  0.989824      7565

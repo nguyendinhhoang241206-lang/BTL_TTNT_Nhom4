@@ -1,0 +1,49 @@
+{
+  "name": "test_original",
+  "n_images": 4000,
+  "weights_sha256": "86ba2c24ffa90246bd4a18ac68519ef8d7bf2bf90fbd6a0f1e47e191f8baf920",
+  "accuracy": 0.99575,
+  "binary_crossentropy": 0.015700848731738513,
+  "class_indices": {
+    "crack": 0,
+    "no_crack": 1
+  },
+  "threshold_rule": "p_no_crack > 0.5 => 1, otherwise 0",
+  "confusion_matrix_rows_true_cols_pred": [
+    [
+      1991,
+      9
+    ],
+    [
+      8,
+      1992
+    ]
+  ],
+  "classification_report": {
+    "crack": {
+      "precision": 0.9959979989994997,
+      "recall": 0.9955,
+      "f1-score": 0.9957489372343086,
+      "support": 2000.0
+    },
+    "no_crack": {
+      "precision": 0.9955022488755623,
+      "recall": 0.996,
+      "f1-score": 0.9957510622344414,
+      "support": 2000.0
+    },
+    "accuracy": 0.99575,
+    "macro avg": {
+      "precision": 0.995750123937531,
+      "recall": 0.99575,
+      "f1-score": 0.9957499997343751,
+      "support": 4000.0
+    },
+    "weighted avg": {
+      "precision": 0.995750123937531,
+      "recall": 0.99575,
+      "f1-score": 0.9957499997343751,
+      "support": 4000.0
+    }
+  }
+}

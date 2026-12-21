@@ -1,0 +1,46 @@
+{
+  "class_indices": {
+    "crack": 0,
+    "no_crack": 1
+  },
+  "index_to_label": {
+    "0": "crack",
+    "1": "no_crack"
+  },
+  "vietnamese_labels": {
+    "crack": "Có vết nứt",
+    "no_crack": "Không có vết nứt"
+  },
+  "output": {
+    "activation": "sigmoid",
+    "meaning": "P(no_crack)",
+    "p_crack": "1 - output",
+    "decision": "output > 0.5 -> 1/no_crack; otherwise -> 0/crack"
+  },
+  "input": {
+    "shape": [
+      null,
+      150,
+      150,
+      3
+    ],
+    "channels": "RGB",
+    "dtype": "float32",
+    "resize": [
+      150,
+      150
+    ],
+    "interpolation": "nearest",
+    "normalization": "pixel / 255.0",
+    "range": [
+      0,
+      1
+    ],
+    "aspect_ratio": "Resize directly; no crop or letterbox",
+    "inference_augmentation": false,
+    "exif_transpose": false
+  },
+  "mapping_evidence": "Original flow_from_directory uses alphabetical directory order; explicit crack=0,no_crack=1 fixed in delivered loader. Source API also maps 0 to crack and 1 to not crack.",
+  "weights_sha256": "86ba2c24ffa90246bd4a18ac68519ef8d7bf2bf90fbd6a0f1e47e191f8baf920",
+  "weights_file": "../Trọng số mô hình tốt nhất/retrained_best.weights.h5"
+}

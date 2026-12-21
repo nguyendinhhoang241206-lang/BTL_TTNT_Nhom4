@@ -1,0 +1,30 @@
+{
+  "dataset_source": "https://codeload.github.com/bimewok/Concrete_Crack_Image_Classifier/zip/212b3dbeb44a6c3dc75c0d2dadf51d28a96cdfd5",
+  "source_commit_if_using_download": "212b3dbeb44a6c3dc75c0d2dadf51d28a96cdfd5",
+  "custom_data_dir_used": false,
+  "images_total": 40000,
+  "invalid_images": 0,
+  "original_counts": {
+    "train/crack": 14000,
+    "train/no_crack": 14000,
+    "val/crack": 4000,
+    "val/no_crack": 4000,
+    "test/crack": 2000,
+    "test/no_crack": 2000
+  },
+  "clean_counts": {
+    "train/crack": 13684,
+    "train/no_crack": 13389,
+    "val/crack": 4000,
+    "val/no_crack": 3565,
+    "test/crack": 2000,
+    "test/no_crack": 1764
+  },
+  "byte_duplicate_groups": 1519,
+  "byte_cross_split_groups": 590,
+  "pixel_duplicate_groups": 1519,
+  "pixel_cross_split_groups": 590,
+  "conflicting_label_groups": 0,
+  "clean_policy": "Keep first image per decoded RGB pixel SHA256, priority train > val > test; sort by label/path within each split. Original images unchanged.",
+  "limitation": "Exact byte/pixel duplicate checks do not rule out related crops or images from the same concrete surface. Historical training commit was not recorded."
+}
